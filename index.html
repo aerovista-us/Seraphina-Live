@@ -40,7 +40,9 @@ const scriptedAsk=ask;let liveBusy=false,liveEpoch=0;
 const liveAllowed=location.protocol==='http:'&&['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8765';
 $('liveOracle').disabled=!liveAllowed;
 if(!liveAllowed)$('liveStatus').textContent='Scripted preview · shared AI connection not admitted on this host.';
-if(location.protocol==='http:'||location.protocol==='https:'){
+if(location.hostname.endsWith('.github.io')){
+ $('liveStatus').textContent='Scripted preview · live Persona Engine connection pending.';
+}else if(location.protocol==='http:'||location.protocol==='https:'){
  fetch('/api/oracle/status',{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(async r=>{
  if(!r.ok)throw Error('Status unavailable');const status=await r.json();
  if($('liveOracle').checked)return;
